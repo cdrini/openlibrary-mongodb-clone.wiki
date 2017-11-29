@@ -42,7 +42,16 @@ db.getCollection('authors_view').aggregate([
   - PROBLEM: Doesn't handle malformatted authors fields (ex: `"authors": [{"key": "/authors/OL1920834A"}]`)
   - PROBLEM: This aggregation builds an array of all the works; the array then gets too large to be stored in mongo (which is why it errors)
 
-### Misc
+- Investigate type of `description` field
+```js
+db.getCollection('editions_view')
+.aggregate([
+//     {$limit: 10}, // Useful for testing a query
+    {$group: {_id: {$type: "$description"}, count: {$sum: 1}}}
+])// ~130s
+```
+
+## Misc
 Creating the views for each type
 ```js
 db.createView("authors_view", "things", [{"$match": {"type.key": "/type/author"}}]);
