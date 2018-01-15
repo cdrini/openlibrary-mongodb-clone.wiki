@@ -52,9 +52,23 @@ db.getCollection('editions_view')
 ```
 
 ## Misc
-Creating the views for each type
+- Creating the views for each type
 ```js
 db.createView("authors_view", "things", [{"$match": {"type.key": "/type/author"}}]);
 db.createView("works_view", "things", [{"$match": {"type.key": "/type/work"}}]);
 db.createView("editions_view", "things", [{"$match": {"type.key": "/type/edition"}}]);
+```
+
+- Creating multiple indices simultaneously ( https://docs.mongodb.com/v3.6/reference/command/createIndexes/ )
+```js
+db.runCommand(
+  {
+    createIndexes: 'editions',
+    indexes: [
+      { key: { key: 1 }, name: 'key', unique: true },
+      { key: { isbn_10: 1 }, name: 'isbn_10'},
+      { key: { isbn_13: 1 }, name: 'isbn_13'}
+    ]
+  }
+)
 ```
